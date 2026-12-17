@@ -220,6 +220,20 @@
   }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
   .thumb img.on { opacity: 1; }
+  .thumb figcaption .cap-city,
+  .thumb figcaption .cap-dish {
+    display: inline-block; max-width: 48%; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; vertical-align: bottom; cursor: text; padding: 0 2px; border-radius: 2px;
+  }
+  .thumb figcaption .cap-city { font-weight: 600; }
+  .thumb figcaption .cap-dish { opacity: .82; }
+  .thumb figcaption .cap-city:hover,
+  .thumb figcaption .cap-dish:hover { background: rgb(255 255 255 / 22%); }
+  .thumb figcaption .cap-edit {
+    width: 46%; height: 18px; padding: 0 3px; border: 1px solid #fff; border-radius: 2px;
+    background: #fff; color: #22251f; font-size: 10px; vertical-align: bottom;
+  }
+
   .thumb figcaption {
     position: absolute; inset: auto 0 0 0; padding: 12px 6px 4px;
     background: linear-gradient(transparent, rgb(20 18 14 / 72%));
@@ -1034,6 +1048,18 @@
         source = "manual";
       }
     }
+    // 文件名是「城市-菜名」的话自动认一下
+    const fileBase = String(file.name || '').replace(/\.[^.]+$/, '');
+    const dashAt = fileBase.indexOf('-');
+    if (dashAt > 0) {
+      const cityPart = fileBase.slice(0, dashAt).trim();
+      const dishPart = fileBase.slice(dashAt + 1).trim().replace(/-\d+$/, '');
+      if (cityPart && /^[\u4e00-\u9fff]+$/.test(cityPart)) {
+        if (!assign.has(rel)) assign.set(rel, cityPart);
+        if (dishPart && !dishes.has(rel)) dishes.set(rel, dishPart);
+      }
+    }
+
     photos.push({ rel, name: file.name, file, dt: date, source: source, baseDt: baseDt, baseSource: baseSource });
   }
 
@@ -1321,7 +1347,65 @@
           '<span class="tbadge' + (weakSource ? " is-weak" : "") + '" title="' +
             (weakSource ? "时间可能不准（不是 EXIF 拍摄时间，点「改时间」可以修）" : "拍摄月份") +
             '">' + monthLabel(photo.dt) + (weakSource ? "?" : "") + '</span>' +
-          "<figcaption>" + escapeHtml(dishes.get(photo.rel) || (photo.name.length > 22 ? photo.name.slice(0, 20) + "…" : photo.name)) + "</figcaption>";
+          "<figcaption><span class=\"cap-city\" title=\"点一下改城市\">" +
+            escapeHtml(assign.get(photo.rel) || "未定城市") +
+            "</span><span class=\"cap-dish\" title=\"点一下改菜名\">" +
+            escapeHtml(dishes.get(photo.rel) || "未命名") + "</span></figcaption>";
+        const capCity = button.querySelector(".cap-city");
+        const capDish = button.querySelector(".cap-dish");
+
+        function editCap(span, current, commit) {
+          if (!span || span.dataset.editing) return;
+          span.dataset.editing = "1";
+          const input = document.createElement("input");
+          input.className = "cap-edit";
+          input.value = current;
+          input.addEventListener("click", (event) => event.stopPropagation());
+          input.addEventListener("pointerdown", (event) => event.stopPropagation());
+          span.replaceWith(input);
+          input.focus();
+          input.select();
+          let done = false;
+          const finish = (keep) => {
+            if (done) return;
+            done = true;
+            if (keep) {
+              const next = input.value.trim();
+              commit(next);
+              save();
+            }
+            render();
+          };
+          input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") { event.preventDefault(); finish(true); }
+            if (event.key === "Escape") { event.preventDefault(); finish(false); }
+          });
+          input.addEventListener("blur", () => finish(true));
+        }
+
+        if (capCity) {
+          capCity.addEventListener("click", (event) => {
+            event.stopPropagation();
+            editCap(capCity, assign.get(photo.rel) || "", (next) => {
+              snapshot();
+              if (next) assign.set(photo.rel, next);
+              else assign.delete(photo.rel);
+              toast(next ? "城市改成「" + next + "」" : "已取消城市");
+            });
+          });
+        }
+        if (capDish) {
+          capDish.addEventListener("click", (event) => {
+            event.stopPropagation();
+            editCap(capDish, dishes.get(photo.rel) || "", (next) => {
+              snapshot();
+              if (next) dishes.set(photo.rel, next);
+              else dishes.delete(photo.rel);
+              toast(next ? "菜名改成「" + next + "」" : "已清空菜名");
+            });
+          });
+        }
+
         const img = button.querySelector("img");
         const edit = edits.get(photo.rel);
         if (edit) {

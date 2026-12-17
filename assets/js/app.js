@@ -869,7 +869,7 @@
 
     const album = currentAlbum;
     if (album) {
-      el.sheetEyebrow.textContent = album.cuisine || place.cuisine || "菜系";
+      el.sheetEyebrow.textContent = (album.cuisine || place.cuisine || "菜系") + " · " + place.name;
       el.sheetTitle.textContent = album.dish;
       el.sheetMeta.textContent = `${album.photos.length} 张`;
       renderPhotos(place, album.photos);
@@ -933,7 +933,7 @@
       figure.setAttribute("aria-label", `${place.name} ${dateLabel(photo.dt)} 的照片，点击放大`);
       figure.style.aspectRatio = photo.aspect ? String(photo.aspect) : "";
       figure.style.backgroundColor = photo.color || "var(--paper-deep)";
-      const caption = photo.dish ? photo.dish : dateLabel(photo.dt);
+      const caption = photo.dish ? place.name + " · " + photo.dish : place.name;
       figure.innerHTML = `<img src="${photo.thumb || photo.src}" width="${photo.tw || photo.w || ""}" height="${photo.th || photo.h || ""}" loading="lazy" decoding="async" alt="${escapeHtml(place.name)} ${escapeHtml(caption)}">
         <figcaption>${escapeHtml(caption)}</figcaption>`;
       const img = figure.querySelector("img");
@@ -979,7 +979,7 @@
     el.lbImg.onload = () => el.lbImg.classList.add("is-loaded");
     if (el.lbImg.complete) el.lbImg.classList.add("is-loaded");
     el.lbPlace.textContent = photo.dish || lbPlace.name;
-    el.lbDate.textContent = dateLabel(photo.dt);
+    el.lbDate.textContent = lbPlace.name + " · " + dateLabel(photo.dt);
     el.lbIndex.textContent = `${lbIndex + 1} / ${lbPhotos.length}`;
     el.lbPrev.disabled = lbIndex === 0;
     el.lbNext.disabled = lbIndex === lbPhotos.length - 1;

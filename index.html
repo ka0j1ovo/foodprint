@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>foodprint · 食物地图</title>
+  <meta name="description" content="一个城市一个点，点开看那里的食物。">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="足迹">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+</head>
+<body>
+  <div id="map" role="application" aria-label="足迹地图"></div>
+
+  <header class="masthead" id="masthead">
+    <p class="masthead__eyebrow">Menu</p>
+    <h1 class="masthead__title">foodprint<span class="masthead__latin">食物地图</span></h1>
+    <p class="masthead__stats" id="stats"><b>—</b> 张照片</p>
+
+    <div class="search" id="search">
+      <svg class="search__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/>
+      </svg>
+      <input class="search__input" id="search-input" type="search" inputmode="search" autocomplete="off"
+             placeholder="搜索菜名，如「牛肉面」「小笼包」" aria-label="搜索地点">
+      <button class="search__clear" id="search-clear" type="button" aria-label="清空搜索">×</button>
+    </div>
+
+    <button class="list-toggle" id="list-toggle" type="button" aria-expanded="false">全部地点</button>
+    <ul class="place-list" id="place-list" aria-label="菜系列表"></ul>
+
+    <div class="masthead__foot">
+      <a class="jump-link" href="https://ka0j1ovo.github.io/footprint/">足迹相册 <span aria-hidden="true">↗</span></a>
+      <span id="base-label">矢量底图</span>
+    </div>
+  </header>
+
+  <div class="map-tools">
+    <div class="tools-group" role="group" aria-label="切换底图">
+      <button class="tool-btn is-on" type="button" data-base="vector">矢量</button>
+      <button class="tool-btn" type="button" data-base="osm">地图</button>
+    </div>
+    <div class="tools-group" role="group" aria-label="标记样式">
+      <button class="tool-btn is-on" type="button" data-marker="photo" title="直接显示食物照片">图片</button>
+      <button class="tool-btn" type="button" data-marker="emoji" title="每个城市一个 emoji">emoji</button>
+    </div>
+    <div class="tools-group">
+      <button class="tool-btn" id="zoom-in" type="button" aria-label="放大">+</button>
+      <button class="tool-btn" id="zoom-out" type="button" aria-label="缩小">−</button>
+    </div>
+  </div>
+
+  <aside class="sheet" id="sheet" aria-hidden="true" aria-label="地点相册">
+    <header class="sheet__head">
+      <p class="sheet__eyebrow" id="sheet-eyebrow">城市</p>
+      <h2 class="sheet__title" id="sheet-title"></h2>
+      <p class="sheet__meta" id="sheet-meta"></p>
+      <button class="sheet__close" id="sheet-close" type="button" aria-label="关闭相册">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" width="12" height="12"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body" id="sheet-body">
+      <div class="photo-grid" id="photo-grid"></div>
+    </div>
+  </aside>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图">
+    <button class="lightbox__btn lightbox__btn--close" id="lb-close" type="button" aria-label="关闭">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__btn--prev" id="lb-prev" type="button" aria-label="上一张">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg>
+    </button>
+    <img class="lightbox__img" id="lb-img" alt="" draggable="false">
+    <button class="lightbox__btn lightbox__btn--next" id="lb-next" type="button" aria-label="下一张">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg>
+    </button>
+    <p class="lightbox__cap">
+      <b id="lb-place"></b>
+      <span id="lb-date"></span>
+      <span id="lb-index"></span>
+    </p>
+  </div>
+
+  <div class="photo-peek" id="photo-peek" aria-hidden="true">
+    <img alt="">
+    <span class="photo-peek__count" id="photo-peek-caption"></span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="data/china.js"></script>
+  <script src="data/places.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+
+

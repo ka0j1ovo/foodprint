@@ -1,0 +1,2128 @@
+[
+ {
+  "name": "阿坝州",
+  "province": "四川",
+  "culture": 2,
+  "nature": 5,
+  "food": 3,
+  "fun": 5,
+  "photo": 5,
+  "cost": 4,
+  "stay": 5,
+  "leisure": 5,
+  "popularity": 5,
+  "minDays": 3,
+  "maxDays": 7,
+  "cultureTags": [
+   "民俗",
+   "佛教"
+  ],
+  "natureTags": [
+   "雪山",
+   "草原",
+   "江河湖",
+   "森林",
+   "瀑布",
+   "盐湖海子"
+  ]
+ },
+ {
+  "name": "恩施",
+  "province": "湖北",
+  "culture": 3,
+  "nature": 5,
+  "food": 4,
+  "fun": 5,
+  "photo": 5,
+  "cost": 2,
+  "stay": 5,
+  "leisure": 5,
+  "popularity": 3,
+  "minDays": 3,
+  "maxDays": 7,
+  "cultureTags": [
+   "民俗",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "青山",
+   "峡谷",
+   "溶洞",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "张掖",
+  "province": "甘肃",
+  "culture": 1,
+  "nature": 5,
+  "food": 5,
+  "fun": 5,
+  "photo": 5,
+  "cost": 3,
+  "stay": 5,
+  "leisure": 5,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 5,
+  "cultureTags": [],
+  "natureTags": [
+   "丹霞山",
+   "草原",
+   "雪山"
+  ]
+ },
+ {
+  "name": "重庆主城",
+  "province": "重庆",
+  "culture": 5,
+  "nature": 2,
+  "food": 5,
+  "fun": 4,
+  "photo": 5,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 4,
+  "popularity": 5,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [
+   "夜景",
+   "都市潮流"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "西宁",
+  "province": "青海",
+  "culture": 3,
+  "nature": 5,
+  "food": 5,
+  "fun": 5,
+  "photo": 5,
+  "cost": 3,
+  "stay": 3,
+  "leisure": 5,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "佛教",
+   "民俗"
+  ],
+  "natureTags": [
+   "盐湖海子",
+   "江河湖",
+   "雪山",
+   "草原"
+  ]
+ },
+ {
+  "name": "婺源",
+  "province": "江西",
+  "culture": 4,
+  "nature": 4,
+  "food": 3,
+  "fun": 4,
+  "photo": 5,
+  "cost": 2,
+  "stay": 4,
+  "leisure": 3,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "水乡古镇"
+  ],
+  "natureTags": [
+   "青山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "昭苏",
+  "province": "新疆",
+  "culture": 1,
+  "nature": 5,
+  "food": 2,
+  "fun": 5,
+  "photo": 5,
+  "cost": 3,
+  "stay": 1,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "草原",
+   "雪山",
+   "森林"
+  ]
+ },
+ {
+  "name": "荔波",
+  "province": "贵州",
+  "culture": 1,
+  "nature": 5,
+  "food": 4,
+  "fun": 5,
+  "photo": 5,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "白银",
+  "province": "甘肃",
+  "culture": 1,
+  "nature": 5,
+  "food": 3,
+  "fun": 5,
+  "photo": 5,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 4,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "峡谷",
+   "雪山"
+  ]
+ },
+ {
+  "name": "温宿",
+  "province": "新疆",
+  "culture": 1,
+  "nature": 5,
+  "food": 1,
+  "fun": 5,
+  "photo": 5,
+  "cost": 3,
+  "stay": 1,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "峡谷",
+   "石头山"
+  ]
+ },
+ {
+  "name": "迪庆（香格里拉/德钦）",
+  "province": "云南",
+  "culture": 4,
+  "nature": 5,
+  "food": 5,
+  "fun": 5,
+  "photo": 5,
+  "cost": 4,
+  "stay": 4,
+  "leisure": 5,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [
+   "佛教",
+   "民俗",
+   "古城古建"
+  ],
+  "natureTags": [
+   "雪山",
+   "草原",
+   "森林",
+   "江河湖",
+   "峡谷"
+  ]
+ },
+ {
+  "name": "丽江",
+  "province": "云南",
+  "culture": 3,
+  "nature": 5,
+  "food": 4,
+  "fun": 5,
+  "photo": 5,
+  "cost": 4,
+  "stay": 4,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [
+   "古城古建",
+   "民俗"
+  ],
+  "natureTags": [
+   "雪山",
+   "江河湖",
+   "峡谷"
+  ]
+ },
+ {
+  "name": "格尔木",
+  "province": "青海",
+  "culture": 1,
+  "nature": 5,
+  "food": 4,
+  "fun": 5,
+  "photo": 5,
+  "cost": 3,
+  "stay": 5,
+  "leisure": 5,
+  "popularity": 2,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [],
+  "natureTags": [
+   "盐湖海子",
+   "雪山",
+   "沙漠"
+  ]
+ },
+ {
+  "name": "西双版纳景洪",
+  "province": "云南",
+  "culture": 4,
+  "nature": 5,
+  "food": 5,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 5,
+  "leisure": 5,
+  "popularity": 4,
+  "minDays": 3,
+  "maxDays": 4,
+  "cultureTags": [
+   "民俗",
+   "夜景"
+  ],
+  "natureTags": [
+   "森林",
+   "江河湖",
+   "青山"
+  ]
+ },
+ {
+  "name": "西安",
+  "province": "陕西",
+  "culture": 5,
+  "nature": 5,
+  "food": 5,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 5,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 3,
+  "maxDays": 7,
+  "cultureTags": [
+   "古城古建",
+   "佛教",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "青山",
+   "瀑布"
+  ]
+ },
+ {
+  "name": "桂林",
+  "province": "广西",
+  "culture": 1,
+  "nature": 5,
+  "food": 3,
+  "fun": 4,
+  "photo": 4,
+  "cost": 3,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [],
+  "natureTags": [
+   "喀斯特山",
+   "江河湖",
+   "溶洞"
+  ]
+ },
+ {
+  "name": "兰州",
+  "province": "甘肃",
+  "culture": 2,
+  "nature": 4,
+  "food": 5,
+  "fun": 5,
+  "photo": 4,
+  "cost": 3,
+  "stay": 4,
+  "leisure": 3,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [
+   "文物遗迹",
+   "佛教"
+  ],
+  "natureTags": [
+   "江河湖",
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "日照",
+  "province": "山东",
+  "culture": 1,
+  "nature": 4,
+  "food": 3,
+  "fun": 4,
+  "photo": 4,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 1,
+  "popularity": 3,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "海"
+  ]
+ },
+ {
+  "name": "珠海",
+  "province": "广东",
+  "culture": 1,
+  "nature": 4,
+  "food": 4,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "主题乐园"
+  ],
+  "natureTags": [
+   "海"
+  ]
+ },
+ {
+  "name": "阿克陶",
+  "province": "新疆",
+  "culture": 1,
+  "nature": 5,
+  "food": 2,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 4,
+  "leisure": 5,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 4,
+  "cultureTags": [],
+  "natureTags": [
+   "雪山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "喀什",
+  "province": "新疆",
+  "culture": 5,
+  "nature": 1,
+  "food": 5,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "古城古建",
+   "民俗",
+   "文物遗迹"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "瑞丽",
+  "province": "云南",
+  "culture": 4,
+  "nature": 1,
+  "food": 5,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "佛教",
+   "民俗"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "德令哈",
+  "province": "青海",
+  "culture": 1,
+  "nature": 5,
+  "food": 3,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 2,
+  "minDays": 2,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖",
+   "盐湖海子",
+   "青山",
+   "草原"
+  ]
+ },
+ {
+  "name": "香港",
+  "province": "香港",
+  "culture": 3,
+  "nature": 1,
+  "food": 3,
+  "fun": 2,
+  "photo": 4,
+  "cost": 5,
+  "stay": 3,
+  "leisure": 3,
+  "popularity": 5,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "都市潮流",
+   "夜景",
+   "主题乐园"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "澳门",
+  "province": "澳门",
+  "culture": 3,
+  "nature": 1,
+  "food": 3,
+  "fun": 2,
+  "photo": 4,
+  "cost": 5,
+  "stay": 2,
+  "leisure": 3,
+  "popularity": 5,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "都市潮流",
+   "夜景",
+   "赌场"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "潜山",
+  "province": "安徽",
+  "culture": 1,
+  "nature": 5,
+  "food": 2,
+  "fun": 5,
+  "photo": 4,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 4,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "石头山"
+  ]
+ },
+ {
+  "name": "资兴",
+  "province": "湖南",
+  "culture": 1,
+  "nature": 5,
+  "food": 2,
+  "fun": 5,
+  "photo": 4,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖",
+   "瀑布"
+  ]
+ },
+ {
+  "name": "乌海",
+  "province": "内蒙古",
+  "culture": 1,
+  "nature": 4,
+  "food": 2,
+  "fun": 4,
+  "photo": 4,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "沙漠",
+   "江河湖",
+   "湿地",
+   "青山"
+  ]
+ },
+ {
+  "name": "祁连",
+  "province": "青海",
+  "culture": 1,
+  "nature": 5,
+  "food": 2,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 1,
+  "leisure": 3,
+  "popularity": 3,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "青山",
+   "雪山",
+   "草原",
+   "森林"
+  ]
+ },
+ {
+  "name": "库车",
+  "province": "新疆",
+  "culture": 4,
+  "nature": 4,
+  "food": 4,
+  "fun": 3,
+  "photo": 4,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹",
+   "佛教"
+  ],
+  "natureTags": [
+   "峡谷",
+   "石头山"
+  ]
+ },
+ {
+  "name": "西盟",
+  "province": "云南",
+  "culture": 4,
+  "nature": 3,
+  "food": 3,
+  "fun": 5,
+  "photo": 4,
+  "cost": 4,
+  "stay": 1,
+  "leisure": 5,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "民俗"
+  ],
+  "natureTags": [
+   "青山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "华州",
+  "province": "陕西",
+  "culture": 2,
+  "nature": 4,
+  "food": 2,
+  "fun": 4,
+  "photo": 4,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "青山"
+  ]
+ },
+ {
+  "name": "成都",
+  "province": "四川",
+  "culture": 4,
+  "nature": 2,
+  "food": 5,
+  "fun": 4,
+  "photo": 3,
+  "cost": 4,
+  "stay": 5,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 3,
+  "maxDays": 7,
+  "cultureTags": [
+   "都市潮流"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "腾冲",
+  "province": "云南",
+  "culture": 2,
+  "nature": 3,
+  "food": 5,
+  "fun": 4,
+  "photo": 3,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 5,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 4,
+  "cultureTags": [
+   "古城古建",
+   "水乡古镇",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "青山",
+   "森林",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "武汉",
+  "province": "湖北",
+  "culture": 3,
+  "nature": 3,
+  "food": 4,
+  "fun": 2,
+  "photo": 3,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "夜景",
+   "都市潮流"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "杭州",
+  "province": "浙江",
+  "culture": 4,
+  "nature": 4,
+  "food": 4,
+  "fun": 3,
+  "photo": 3,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 5,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "佛教",
+   "园林",
+   "古城古建"
+  ],
+  "natureTags": [
+   "江河湖",
+   "青山"
+  ]
+ },
+ {
+  "name": "宜昌",
+  "province": "湖北",
+  "culture": 1,
+  "nature": 3,
+  "food": 3,
+  "fun": 4,
+  "photo": 3,
+  "cost": 3,
+  "stay": 3,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖",
+   "峡谷",
+   "瀑布"
+  ]
+ },
+ {
+  "name": "榕江",
+  "province": "贵州",
+  "culture": 4,
+  "nature": 1,
+  "food": 3,
+  "fun": 4,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 2,
+  "maxDays": 2,
+  "cultureTags": [
+   "民俗",
+   "水乡古镇"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "大理",
+  "province": "云南",
+  "culture": 2,
+  "nature": 4,
+  "food": 4,
+  "fun": 3,
+  "photo": 3,
+  "cost": 4,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "古城古建",
+   "民俗"
+  ],
+  "natureTags": [
+   "江河湖",
+   "雪山"
+  ]
+ },
+ {
+  "name": "苏州",
+  "province": "江苏",
+  "culture": 5,
+  "nature": 2,
+  "food": 4,
+  "fun": 2,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "园林",
+   "水乡古镇"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "无锡",
+  "province": "江苏",
+  "culture": 3,
+  "nature": 3,
+  "food": 4,
+  "fun": 2,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖",
+   "青山"
+  ]
+ },
+ {
+  "name": "扬州",
+  "province": "江苏",
+  "culture": 4,
+  "nature": 2,
+  "food": 5,
+  "fun": 3,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "园林",
+   "水乡古镇",
+   "古城古建"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "绍兴",
+  "province": "浙江",
+  "culture": 5,
+  "nature": 2,
+  "food": 4,
+  "fun": 2,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 3,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹",
+   "水乡古镇"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "泰安",
+  "province": "山东",
+  "culture": 2,
+  "nature": 4,
+  "food": 2,
+  "fun": 4,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 5,
+  "popularity": 5,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "青山"
+  ]
+ },
+ {
+  "name": "延安",
+  "province": "陕西",
+  "culture": 4,
+  "nature": 2,
+  "food": 3,
+  "fun": 3,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 3,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "红色"
+  ],
+  "natureTags": [
+   "瀑布",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "万州",
+  "province": "重庆",
+  "culture": 1,
+  "nature": 3,
+  "food": 4,
+  "fun": 3,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "瀑布"
+  ]
+ },
+ {
+  "name": "东山",
+  "province": "福建",
+  "culture": 1,
+  "nature": 4,
+  "food": 4,
+  "fun": 5,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "海"
+  ]
+ },
+ {
+  "name": "衢州",
+  "province": "浙江",
+  "culture": 2,
+  "nature": 4,
+  "food": 4,
+  "fun": 3,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 4,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "佛教"
+  ],
+  "natureTags": [
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "柳州",
+  "province": "广西",
+  "culture": 1,
+  "nature": 3,
+  "food": 4,
+  "fun": 4,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "喀斯特山",
+   "江河湖",
+   "溶洞"
+  ]
+ },
+ {
+  "name": "金城江",
+  "province": "广西",
+  "culture": 3,
+  "nature": 4,
+  "food": 3,
+  "fun": 5,
+  "photo": 3,
+  "cost": 1,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "喀斯特山",
+   "江河湖",
+   "溶洞"
+  ]
+ },
+ {
+  "name": "淮北",
+  "province": "安徽",
+  "culture": 3,
+  "nature": 1,
+  "food": 3,
+  "fun": 5,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "都市潮流"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "滁州",
+  "province": "安徽",
+  "culture": 3,
+  "nature": 3,
+  "food": 2,
+  "fun": 4,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "青山"
+  ]
+ },
+ {
+  "name": "特克斯",
+  "province": "新疆",
+  "culture": 2,
+  "nature": 5,
+  "food": 4,
+  "fun": 5,
+  "photo": 3,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建"
+  ],
+  "natureTags": [
+   "草原",
+   "雪山"
+  ]
+ },
+ {
+  "name": "龙南",
+  "province": "福建",
+  "culture": 3,
+  "nature": 3,
+  "food": 2,
+  "fun": 3,
+  "photo": 3,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 4,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "民俗"
+  ],
+  "natureTags": [
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "开封",
+  "province": "河南",
+  "culture": 5,
+  "nature": 1,
+  "food": 4,
+  "fun": 5,
+  "photo": 2,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 3,
+  "popularity": 3,
+  "minDays": 2,
+  "maxDays": 3,
+  "cultureTags": [
+   "古城古建",
+   "佛教",
+   "文物遗迹",
+   "夜景",
+   "主题乐园"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "广元",
+  "province": "四川",
+  "culture": 4,
+  "nature": 4,
+  "food": 3,
+  "fun": 2,
+  "photo": 2,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "文物遗迹",
+   "佛教",
+   "古城古建"
+  ],
+  "natureTags": [
+   "青山",
+   "峡谷"
+  ]
+ },
+ {
+  "name": "乌鲁木齐",
+  "province": "新疆",
+  "culture": 4,
+  "nature": 4,
+  "food": 5,
+  "fun": 3,
+  "photo": 2,
+  "cost": 3,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "民俗",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "江河湖",
+   "青山",
+   "草原"
+  ]
+ },
+ {
+  "name": "兰溪",
+  "province": "浙江",
+  "culture": 2,
+  "nature": 3,
+  "food": 5,
+  "fun": 5,
+  "photo": 2,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "水乡古镇"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "涪陵",
+  "province": "重庆",
+  "culture": 2,
+  "nature": 2,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "文物遗迹",
+   "红色"
+  ],
+  "natureTags": [
+   "青山",
+   "江河湖",
+   "峡谷"
+  ]
+ },
+ {
+  "name": "武隆",
+  "province": "重庆",
+  "culture": 1,
+  "nature": 4,
+  "food": 3,
+  "fun": 2,
+  "photo": 2,
+  "cost": 3,
+  "stay": 3,
+  "leisure": 4,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [],
+  "natureTags": [
+   "喀斯特山",
+   "草原",
+   "溶洞",
+   "峡谷",
+   "青山"
+  ]
+ },
+ {
+  "name": "连云港",
+  "province": "江苏",
+  "culture": 1,
+  "nature": 2,
+  "food": 2,
+  "fun": 2,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "佛教"
+  ],
+  "natureTags": [
+   "海",
+   "青山"
+  ]
+ },
+ {
+  "name": "南平",
+  "province": "福建",
+  "culture": 2,
+  "nature": 3,
+  "food": 2,
+  "fun": 3,
+  "photo": 2,
+  "cost": 1,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹",
+   "夜景"
+  ],
+  "natureTags": [
+   "青山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "马鞍山",
+  "province": "安徽",
+  "culture": 2,
+  "nature": 2,
+  "food": 3,
+  "fun": 4,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "韶关",
+  "province": "广东",
+  "culture": 1,
+  "nature": 4,
+  "food": 3,
+  "fun": 4,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 4,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "德清",
+  "province": "浙江",
+  "culture": 1,
+  "nature": 4,
+  "food": 2,
+  "fun": 4,
+  "photo": 2,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "青山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "郴州",
+  "province": "湖南",
+  "culture": 1,
+  "nature": 4,
+  "food": 2,
+  "fun": 4,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "中卫",
+  "province": "宁夏",
+  "culture": 1,
+  "nature": 5,
+  "food": 3,
+  "fun": 4,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 3,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "沙漠",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "仙居",
+  "province": "浙江",
+  "culture": 2,
+  "nature": 5,
+  "food": 3,
+  "fun": 4,
+  "photo": 2,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建"
+  ],
+  "natureTags": [
+   "青山",
+   "峡谷",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "磐安",
+  "province": "浙江",
+  "culture": 2,
+  "nature": 5,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "夜景"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "弋阳",
+  "province": "江西",
+  "culture": 1,
+  "nature": 4,
+  "food": 3,
+  "fun": 4,
+  "photo": 2,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "丹霞山"
+  ]
+ },
+ {
+  "name": "盐城",
+  "province": "江苏",
+  "culture": 1,
+  "nature": 3,
+  "food": 3,
+  "fun": 2,
+  "photo": 2,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "湿地",
+   "海"
+  ]
+ },
+ {
+  "name": "博乐",
+  "province": "新疆",
+  "culture": 2,
+  "nature": 5,
+  "food": 2,
+  "fun": 3,
+  "photo": 2,
+  "cost": 4,
+  "stay": 1,
+  "leisure": 2,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖",
+   "青山",
+   "草原"
+  ]
+ },
+ {
+  "name": "长寿",
+  "province": "重庆",
+  "culture": 2,
+  "nature": 2,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "瀑布"
+  ]
+ },
+ {
+  "name": "宣恩",
+  "province": "湖北",
+  "culture": 2,
+  "nature": 1,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "夜景"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "三明沙县",
+  "province": "福建",
+  "culture": 2,
+  "nature": 1,
+  "food": 4,
+  "fun": 3,
+  "photo": 2,
+  "cost": 1,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "古城古建",
+   "夜景"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "尤溪",
+  "province": "福建",
+  "culture": 2,
+  "nature": 1,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 1,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "夜景"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "姜堰",
+  "province": "江苏",
+  "culture": 1,
+  "nature": 3,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "湿地",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "萧县",
+  "province": "安徽",
+  "culture": 3,
+  "nature": 3,
+  "food": 3,
+  "fun": 3,
+  "photo": 2,
+  "cost": 1,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "文物遗迹",
+   "古城古建"
+  ],
+  "natureTags": [
+   "青山",
+   "森林",
+   "溶洞"
+  ]
+ },
+ {
+  "name": "天水",
+  "province": "甘肃",
+  "culture": 3,
+  "nature": 1,
+  "food": 4,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "佛教",
+   "文物遗迹"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "枣庄",
+  "province": "山东",
+  "culture": 4,
+  "nature": 3,
+  "food": 4,
+  "fun": 3,
+  "photo": 1,
+  "cost": 2,
+  "stay": 3,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 3,
+  "cultureTags": [
+   "古城古建",
+   "红色",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "江河湖",
+   "湿地"
+  ]
+ },
+ {
+  "name": "徐州",
+  "province": "江苏",
+  "culture": 4,
+  "nature": 2,
+  "food": 4,
+  "fun": 3,
+  "photo": 1,
+  "cost": 4,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "文物遗迹",
+   "古城古建"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "巴彦淖尔",
+  "province": "内蒙古",
+  "culture": 2,
+  "nature": 4,
+  "food": 4,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "民俗"
+  ],
+  "natureTags": [
+   "湿地",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "黄冈",
+  "province": "湖北",
+  "culture": 2,
+  "nature": 1,
+  "food": 3,
+  "fun": 1,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "文物遗迹"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "潮州",
+  "province": "广东",
+  "culture": 3,
+  "nature": 1,
+  "food": 5,
+  "fun": 3,
+  "photo": 1,
+  "cost": 3,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 4,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹",
+   "民俗"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "河源",
+  "province": "广东",
+  "culture": 2,
+  "nature": 4,
+  "food": 3,
+  "fun": 3,
+  "photo": 1,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "义乌",
+  "province": "浙江",
+  "culture": 4,
+  "nature": 1,
+  "food": 5,
+  "fun": 4,
+  "photo": 1,
+  "cost": 3,
+  "stay": 2,
+  "leisure": 3,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "都市潮流",
+   "夜景"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "东海",
+  "province": "江苏",
+  "culture": 2,
+  "nature": 1,
+  "food": 3,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "都市潮流"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "铜陵",
+  "province": "安徽",
+  "culture": 2,
+  "nature": 2,
+  "food": 3,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "文物遗迹",
+   "古城古建"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "新余",
+  "province": "江西",
+  "culture": 1,
+  "nature": 3,
+  "food": 2,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "临海",
+  "province": "浙江",
+  "culture": 4,
+  "nature": 3,
+  "food": 4,
+  "fun": 4,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹"
+  ],
+  "natureTags": [
+   "青山"
+  ]
+ },
+ {
+  "name": "中牟",
+  "province": "河南",
+  "culture": 3,
+  "nature": 1,
+  "food": 2,
+  "fun": 5,
+  "photo": 1,
+  "cost": 2,
+  "stay": 2,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 2,
+  "cultureTags": [
+   "主题乐园"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "新安",
+  "province": "河南",
+  "culture": 1,
+  "nature": 3,
+  "food": 2,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 2,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "峡谷",
+   "青山",
+   "江河湖"
+  ]
+ },
+ {
+  "name": "嘉兴",
+  "province": "浙江",
+  "culture": 4,
+  "nature": 2,
+  "food": 3,
+  "fun": 2,
+  "photo": 1,
+  "cost": 3,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 3,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "红色",
+   "水乡古镇"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "许昌",
+  "province": "河南",
+  "culture": 3,
+  "nature": 1,
+  "food": 3,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "古城古建",
+   "文物遗迹"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "顺德",
+  "province": "广东",
+  "culture": 3,
+  "nature": 1,
+  "food": 5,
+  "fun": 2,
+  "photo": 1,
+  "cost": 4,
+  "stay": 1,
+  "leisure": 2,
+  "popularity": 2,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "园林",
+   "水乡古镇",
+   "民俗"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "金华",
+  "province": "浙江",
+  "culture": 2,
+  "nature": 1,
+  "food": 4,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "古城古建"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "鄂州",
+  "province": "湖北",
+  "culture": 2,
+  "nature": 1,
+  "food": 3,
+  "fun": 1,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "文物遗迹",
+   "佛教"
+  ],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "枝江",
+  "province": "湖北",
+  "culture": 1,
+  "nature": 1,
+  "food": 1,
+  "fun": 1,
+  "photo": 1,
+  "cost": 1,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "江河湖"
+  ]
+ },
+ {
+  "name": "桐城",
+  "province": "安徽",
+  "culture": 2,
+  "nature": 1,
+  "food": 2,
+  "fun": 2,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 1,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [
+   "古城古建"
+  ],
+  "natureTags": []
+ },
+ {
+  "name": "泗洪",
+  "province": "江苏",
+  "culture": 1,
+  "nature": 3,
+  "food": 3,
+  "fun": 3,
+  "photo": 1,
+  "cost": 2,
+  "stay": 1,
+  "leisure": 3,
+  "popularity": 1,
+  "minDays": 1,
+  "maxDays": 1,
+  "cultureTags": [],
+  "natureTags": [
+   "湿地",
+   "江河湖"
+  ]
+ }
+]

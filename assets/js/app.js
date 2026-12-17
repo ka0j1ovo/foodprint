@@ -320,9 +320,62 @@
   }
 
   function stackPositions(count) {
-    if (count === 1) return [[0, -40]];
-    if (count === 2) return [[-32, -32], [32, -32]];
-    return [[-40, -26], [0, -48], [40, -26]];
+    const scale = markerScale();
+    const step = (62 + 6) * scale;
+    const lift = -(31 + 10) * scale;
+    const out = [];
+    for (let i = 0; i < count; i += 1) {
+      out.push([Math.round((i - (count - 1) / 2) * step), Math.round(lift)]);
+    }
+    return out;
+  }
+
+  /* 城市能不能并排放得下：只在城市范围内排，不挤到别的城市头上。
+     3 张排不下就 2 张，2 张排不下就 1 张，最少 1 张。 */
+  function resolveVisible() {
+    const scale = markerScale();
+    const tile = 62 * scale;
+    const gap = 6 * scale;
+    const lift = 10 * scale;
+    const pad = 4 * scale;
+    const items = [];
+    albumStacks.forEach((stack) => {
+      if (typeof stack.place.lat !== "number") return;
+      const point = map.latLngToContainerPoint([stack.place.lat, stack.place.lng]);
+      const maxK = Math.max(1, Math.min(albumTier(), stack.albums.length, 3));
+      items.push({ stack, x: point.x, y: point.y, k: maxK, maxK });
+    });
+    const box = (item) => {
+      const width = item.k * tile + (item.k - 1) * gap;
+      return { x: item.x - width / 2, y: item.y - lift - tile, w: width, h: tile };
+    };
+    const hit = (a, b) => a.x < b.x + b.w + pad && a.x + a.w + pad > b.x
+      && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
+    const inside = (px, py, b) => px > b.x - pad && px < b.x + b.w + pad
+      && py > b.y - pad && py < b.y + b.h + pad;
+    for (let guard = 0; guard < 80; guard += 1) {
+      let changed = false;
+      for (let i = 0; i < items.length && !changed; i += 1) {
+        for (let j = i + 1; j < items.length; j += 1) {
+          const a = items[i];
+          const b = items[j];
+          const ba = box(a);
+          const bb = box(b);
+          const clash = hit(ba, bb) || inside(b.x, b.y, ba) || inside(a.x, a.y, bb);
+          if (!clash) continue;
+          // 谁占的多先减谁；一样多就减相册多的那个
+          let target = a;
+          if (b.k > a.k || (b.k === a.k && b.maxK > a.maxK)) target = b;
+          if (target.k > 1) {
+            target.k -= 1;
+            changed = true;
+            break;
+          }
+        }
+      }
+      if (!changed) break;
+    }
+    items.forEach((item) => { item.stack.visible = item.k; });
   }
 
   function contentStack(stack) {
@@ -330,7 +383,7 @@
     const albums = stack.albums;
     const wrap = stack.el;
     if (!wrap || !albums.length) return;
-    const visible = Math.min(albumTier(), albums.length);
+    const visible = Math.max(1, Math.min(stack.visible || 1, albums.length));
     stack.visible = visible;
     const positions = stackPositions(visible);
     for (let i = 0; i < visible; i += 1) {
@@ -343,7 +396,8 @@
       button.style.setProperty("--dy", positions[i][1] + "px");
       button.title = album.dish;
       const img = button.querySelector("img");
-      img.src = albumCover(place, album);
+      const cover = albumCover(place, album);
+      if (img.getAttribute("src") !== cover) img.src = cover;
       img.alt = album.dish;
     }
   }
@@ -352,7 +406,8 @@
     const place = stack.place;
     const albums = stack.albums;
     if (!stack.el || !albums.length) return;
-    const visible = Math.min(albumTier(), albums.length);
+    const visible = Math.max(1, Math.min(stack.visible || 1, albums.length));
+    stack.visible = visible;
     const wrap = stack.el;
     while (wrap.children.length < visible) {
       const button = document.createElement("button");
@@ -371,48 +426,12 @@
           if (markerMode !== "photo" || stack.paused || albums.length < 2) return;
           stack.start = (stack.start + stack.visible) % albums.length;
           contentStack(stack);
-          randomCycle(stack.el);
         });
       }
       wrap.appendChild(button);
     }
     while (wrap.children.length > visible) wrap.lastChild.remove();
     contentStack(stack);
-  }
-
-  function declutterStacks() {
-    if (markerMode !== "photo") return;
-    const items = [];
-    albumStacks.forEach((stack) => {
-      if (!stack.el || typeof stack.place.lat !== "number") return;
-      const point = map.latLngToContainerPoint([stack.place.lat, stack.place.lng]);
-      items.push({ stack, x: point.x, y: point.y, dx: 0, dy: 0 });
-    });
-    const MIN = 78;
-    for (let pass = 0; pass < 16; pass += 1) {
-      for (let i = 0; i < items.length; i += 1) {
-        for (let j = i + 1; j < items.length; j += 1) {
-          const a = items[i];
-          const b = items[j];
-          let vx = a.x + a.dx - (b.x + b.dx);
-          let vy = a.y + a.dy - (b.y + b.dy);
-          let dist = Math.hypot(vx, vy);
-          if (dist >= MIN) continue;
-          if (dist < 0.01) { vx = 1; vy = 0; dist = 1; }
-          const push = (MIN - dist) / 2;
-          const ux = vx / dist;
-          const uy = vy / dist;
-          a.dx += ux * push;
-          a.dy += uy * push;
-          b.dx -= ux * push;
-          b.dy -= uy * push;
-        }
-      }
-    }
-    items.forEach((item) => {
-      item.stack.el.style.setProperty("--ox", item.dx.toFixed(1) + "px");
-      item.stack.el.style.setProperty("--oy", item.dy.toFixed(1) + "px");
-    });
   }
 
   function randomCycle(el, withDelay) {
@@ -429,6 +448,14 @@
     if (!wrap) return;
     stack.el = wrap;
     randomCycle(wrap, true);
+    stack.albums.forEach((album) => {
+      const cover = albumCover(stack.place, album);
+      if (cover) {
+        const preload = new Image();
+        preload.decoding = "async";
+        preload.src = cover;
+      }
+    });
     wrap.addEventListener("mouseenter", () => {
       stack.paused = true;
       wrap.classList.add("is-paused");
@@ -478,8 +505,8 @@
     const scale = markerScale();
     map.getContainer().style.setProperty("--mk", scale.toFixed(3));
     if (markerMode === "photo") {
+      resolveVisible();
       albumStacks.forEach(fillStack);
-      declutterStacks();
     }
     layoutLabels();
   }
@@ -504,9 +531,8 @@
   map.on("zoom zoomend", scheduleMarkerScale);
   map.on("movestart zoomstart", () => linkLayer.classList.add("is-hidden"));
   map.on("moveend zoomend", () => linkLayer.classList.remove("is-hidden"));
-  map.on("moveend", declutterStacks);
   map.on("resize", updateMarkerScale);
-  map.on("zoomend", () => window.setTimeout(declutterStacks, 30));
+  map.on("zoomend", resolveVisible);
   window.addEventListener("resize", scheduleMarkerScale);
 
   if (markers.size) {

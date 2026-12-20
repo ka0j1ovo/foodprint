@@ -281,6 +281,8 @@
       albumLayer.addTo(map);
       albumStacks.forEach(attachStack);
       if (!albumStacks.size) buildAlbumStacks();
+      resolveVisible();
+      albumStacks.forEach(fillStack);
     } else {
       map.removeLayer(albumLayer);
       markerLayer.addTo(map);
@@ -330,6 +332,16 @@
     return out;
   }
 
+  let rankedStacks = [];
+
+  /* 全国视角只显示相册最多的前 N 个城市，放大后逐步放开；N 随缩放增长 */
+  function cityLimit() {
+    const total = rankedStacks.length;
+    if (!total) return 0;
+    const want = Math.round(16 * Math.pow(2, (map.getZoom() - 4.6) * 0.8));
+    return Math.min(total, Math.max(8, want));
+  }
+
   /* 城市能不能并排放得下：只在城市范围内排，不挤到别的城市头上。
      3 张排不下就 2 张，2 张排不下就 1 张，最少 1 张。 */
   function resolveVisible() {
@@ -339,8 +351,13 @@
     const lift = 10 * scale;
     const pad = 4 * scale;
     const items = [];
-    albumStacks.forEach((stack) => {
+    const limit = cityLimit();
+    rankedStacks.forEach((stack, rank) => {
       if (typeof stack.place.lat !== "number") return;
+      if (rank >= limit) {
+        stack.visible = 0;
+        return;
+      }
       const point = map.latLngToContainerPoint([stack.place.lat, stack.place.lng]);
       const maxK = Math.max(1, Math.min(albumTier(), stack.albums.length, 3));
       items.push({ stack, x: point.x, y: point.y, k: maxK, maxK });
@@ -376,6 +393,9 @@
       if (!changed) break;
     }
     items.forEach((item) => { item.stack.visible = item.k; });
+    albumStacks.forEach((stack) => {
+      if (!items.some((item) => item.stack === stack)) stack.visible = 0;
+    });
   }
 
   function contentStack(stack) {
@@ -383,8 +403,9 @@
     const albums = stack.albums;
     const wrap = stack.el;
     if (!wrap || !albums.length) return;
-    const visible = Math.max(1, Math.min(stack.visible || 1, albums.length));
+    const visible = Math.min(albums.length, Math.max(0, stack.visible == null ? 1 : stack.visible));
     stack.visible = visible;
+    if (!visible) return;
     const positions = stackPositions(visible);
     for (let i = 0; i < visible; i += 1) {
       const button = wrap.children[i];
@@ -406,9 +427,13 @@
     const place = stack.place;
     const albums = stack.albums;
     if (!stack.el || !albums.length) return;
-    const visible = Math.max(1, Math.min(stack.visible || 1, albums.length));
+    const visible = Math.min(albums.length, Math.max(0, stack.visible == null ? 1 : stack.visible));
     stack.visible = visible;
     const wrap = stack.el;
+    if (!visible) {
+      while (wrap.children.length) wrap.lastChild.remove();
+      return;
+    }
     while (wrap.children.length < visible) {
       const button = document.createElement("button");
       button.type = "button";
@@ -485,6 +510,10 @@
       marker.addTo(albumLayer);
       albumStacks.set(place.id, { marker, el: null, place, albums, start: 0, visible: 1, paused: false });
     });
+    rankedStacks = [...albumStacks.values()].sort((a, b) =>
+      b.albums.length - a.albums.length
+      || b.place.photos.length - a.place.photos.length
+      || String(a.place.name).localeCompare(String(b.place.name), "zh"));
     albumStacks.forEach(attachStack);
   }
 

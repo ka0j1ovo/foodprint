@@ -897,3 +897,29 @@ body[data-base="vector"] .marker__label.is-fitted { opacity: 1; }
 .cuisine.is-active .cuisine__head::after {
   content: "筛选中"; margin-left: 6px; font-size: 9px; color: var(--accent); letter-spacing: .06em;
 }
+
+/* emoji 模式：相册卡片换成相册自己的 emoji */
+.album-stack .tile__emoji {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: calc(var(--tile) * .58 * var(--mk));
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgb(35 38 31 / 32%));
+  user-select: none;
+}
+body[data-marker="emoji"] .album-stack .tile {
+  background: transparent;
+  box-shadow: none;
+}
+body[data-marker="emoji"] .album-stack .tile:hover { box-shadow: none; }
+body[data-marker="emoji"] .album-stack .tile img { display: none; }
+body[data-marker="emoji"] .album-stack .tile__emoji { display: flex; }
+.album-row__emoji {
+  display: inline-block;
+  margin-right: 5px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}

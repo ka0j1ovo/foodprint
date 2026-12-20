@@ -256,13 +256,17 @@
           if (!albumTags.includes(tag)) albumTags.push(tag);
         });
       });
-      return { dish, cuisine: place.cuisine || "", tags: albumTags, photos };
+      return { dish, cuisine: place.cuisine || "", tags: albumTags, photos, emoji: place.emoji || "" };
     });
   }
 
   function albumCover(place, album) {
     const photo = place.photos[album.photos[0]];
     return photo ? photo.thumb || photo.src : "";
+  }
+
+  function albumEmoji(place, album) {
+    return (album && album.emoji) || (place && place.emoji) || "🍽️";
   }
 
   let markerMode = "photo";
@@ -305,21 +309,15 @@
     });
     try { localStorage.setItem("foodprint.marker", mode); } catch (error) { /* 无痕模式 */ }
 
-    if (mode === "photo") {
-      map.removeLayer(markerLayer);
-      albumLayer.addTo(map);
-      albumStacks.forEach(attachStack);
-      if (!albumStacks.size) buildAlbumStacks();
-      resolveVisible();
-      albumStacks.forEach(fillStack);
-    } else {
-      map.removeLayer(albumLayer);
-      markerLayer.addTo(map);
-      repaintMarkers();
-      applyMarkerFilter();
-    }
+    document.body.dataset.marker = mode;
+    map.removeLayer(markerLayer);
+    albumLayer.addTo(map);
+    albumStacks.forEach(attachStack);
+    if (!albumStacks.size) buildAlbumStacks();
+    resolveVisible();
+    albumStacks.forEach(fillStack);
     window.requestAnimationFrame(layoutLabels);
-    if (changed && !quiet) toast(mode === "emoji" ? "每个城市显示一个 emoji" : "图片模式：相册卡片");
+    if (changed && !quiet) toast(mode === "emoji" ? "每个相册显示一个 emoji" : "图片模式：相册卡片");
   }
 
   places.forEach((place) => {
@@ -376,12 +374,8 @@
   /* 点左栏标签：地图只显示这个标签的相册；再点一下取消 */
   function applyTagFilter() {
     hidePeek();
-    if (markerMode === "photo") {
-      resolveVisible();
-      albumStacks.forEach(fillStack);
-    } else {
-      repaintMarkers();
-    }
+    resolveVisible();
+    albumStacks.forEach(fillStack);
     window.requestAnimationFrame(layoutLabels);
   }
 
@@ -483,6 +477,11 @@
       const cover = albumCover(place, album);
       if (img.getAttribute("src") !== cover) img.src = cover;
       img.alt = album.dish;
+      const emojiEl = button.querySelector(".tile__emoji");
+      if (emojiEl) {
+        const emoji = albumEmoji(place, album);
+        if (emojiEl.textContent !== emoji) emojiEl.textContent = emoji;
+      }
     }
   }
 
@@ -501,7 +500,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tile";
-      button.innerHTML = "<img alt=''>";
+      button.innerHTML = "<img alt=''><span class='tile__emoji'></span>";
       button.addEventListener("click", (event) => {
         event.stopPropagation();
         if (justDragged()) return;
@@ -861,7 +860,7 @@
     button.type = "button";
     button.className = "album-row";
     button.innerHTML = `<img src="${albumCover(place, album)}" alt="" loading="lazy">
-      <span class="album-row__dish">${escapeHtml(album.dish)}</span>
+      <span class="album-row__dish"><span class="album-row__emoji">${escapeHtml(albumEmoji(place, album))}</span>${escapeHtml(album.dish)}</span>
       <span class="album-row__count">${album.photos.length} 张</span>`;
     button.addEventListener("click", () => openAlbum(place, album));
     return button;
@@ -998,7 +997,7 @@
     if (album) {
       const albumTags = (album.tags || []).slice(0, 3).join(" · ");
       el.sheetEyebrow.textContent = (albumTags || "标签") + " · " + place.name;
-      el.sheetTitle.textContent = album.dish;
+      el.sheetTitle.textContent = album.emoji ? `${album.emoji} ${album.dish}` : album.dish;
       el.sheetMeta.textContent = `${album.photos.length} 张`;
       renderPhotos(place, album.photos);
     } else {

@@ -1252,10 +1252,10 @@
     const saved = localStorage.getItem("foodprint.base");
     setBase(saved === "vector" ? "vector" : "osm", true);
     const savedMarker = localStorage.getItem("foodprint.marker");
-    setMarkerMode(savedMarker === "photo" ? "photo" : "emoji", true);
+    setMarkerMode(savedMarker === "emoji" ? "emoji" : "photo", true);
   } catch (error) {
     setBase("osm", true);
-    setMarkerMode("emoji", true);
+    setMarkerMode("photo", true);
   }
 
   window.addEventListener("resize", () => map.invalidateSize());

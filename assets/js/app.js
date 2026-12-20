@@ -89,7 +89,7 @@
   map.attributionControl.setPrefix(false);
 
   const chinaBounds = L.latLngBounds([[17.5, 73], [54.5, 135.5]]);
-  map.setMaxBounds(chinaBounds.pad(0.12));
+  map.setMaxBounds(chinaBounds.pad(0.3));
 
   /* 矢量底图：省界，离线可用，也是 OSM 瓦片失败时的退路。
      放在瓦片层下面（z 180 < tilePane 200），开瓦片时自然被盖住。 */
@@ -314,8 +314,7 @@
     albumLayer.addTo(map);
     albumStacks.forEach(attachStack);
     if (!albumStacks.size) buildAlbumStacks();
-    resolveVisible();
-    albumStacks.forEach(fillStack);
+    updateMarkerScale();
     window.requestAnimationFrame(layoutLabels);
     if (changed && !quiet) toast(mode === "emoji" ? "每个相册显示一个 emoji" : "图片模式：相册卡片");
   }
@@ -347,15 +346,33 @@
 
   /* ---------------- 图片模式：城市旁的相册卡片 ---------------- */
 
+  const EMOJI_TILE = 28;
+
+  function emojiScale() {
+    return Math.min(1.2, markerScale());
+  }
+
   function albumTier() {
     const zoom = map.getZoom();
+    if (markerMode === "emoji") {
+      return zoom <= 5 ? 1 : zoom < 6.5 ? 3 : zoom < 8 ? 5 : 8;
+    }
     return zoom <= 5 ? 1 : zoom < 7 ? 2 : 3;
   }
 
-  function stackPositions(count) {
+  function stackMetrics() {
+    if (markerMode === "emoji") {
+      const scale = emojiScale();
+      return { emoji: true, tile: EMOJI_TILE * scale, gap: 4 * scale, lift: 8 * scale, scale };
+    }
     const scale = markerScale();
-    const step = (62 + 6) * scale;
-    const lift = -(31 + 10) * scale;
+    return { emoji: false, tile: 62 * scale, gap: 6 * scale, lift: 10 * scale, scale };
+  }
+
+  function stackPositions(count) {
+    const m = stackMetrics();
+    const step = m.tile + m.gap;
+    const lift = -(m.tile / 2 + m.lift);
     const out = [];
     for (let i = 0; i < count; i += 1) {
       out.push([Math.round((i - (count - 1) / 2) * step), Math.round(lift)]);
@@ -379,21 +396,11 @@
     window.requestAnimationFrame(layoutLabels);
   }
 
-  function applyMarkerFilter() {
-    if (markerMode !== "emoji") return;
-    places.forEach((place) => {
-      const node = markers.get(place.id)?.getElement();
-      if (!node) return;
-      const albums = placeAlbums(place);
-      const keep = !activeTag || albums.some((album) => (album.tags || []).indexOf(activeTag) !== -1);
-      node.style.display = keep ? "" : "none";
-    });
-  }
-
   /* 全国视角只显示相册最多的前 N 个城市，放大后逐步放开；N 随缩放增长 */
   function cityLimit() {
     const total = rankedStacks.length;
     if (!total) return 0;
+    if (markerMode === "emoji") return total;
     const want = Math.round(16 * Math.pow(2, (map.getZoom() - 4.6) * 0.8));
     return Math.min(total, Math.max(8, want));
   }
@@ -401,11 +408,11 @@
   /* 城市能不能并排放得下：只在城市范围内排，不挤到别的城市头上。
      3 张排不下就 2 张，2 张排不下就 1 张，最少 1 张。 */
   function resolveVisible() {
-    const scale = markerScale();
-    const tile = 62 * scale;
-    const gap = 6 * scale;
-    const lift = 10 * scale;
-    const pad = 4 * scale;
+    const metrics = stackMetrics();
+    const tile = metrics.tile;
+    const gap = metrics.gap;
+    const lift = metrics.lift;
+    const pad = 4 * metrics.scale;
     const items = [];
     const limit = activeTag ? Infinity : cityLimit();
     rankedStacks.forEach((stack, rank) => {
@@ -416,7 +423,7 @@
         return;
       }
       const point = map.latLngToContainerPoint([stack.place.lat, stack.place.lng]);
-      const maxK = Math.max(1, Math.min(albumTier(), albums.length, 3));
+      const maxK = Math.max(1, Math.min(albumTier(), albums.length, metrics.emoji ? 8 : 3));
       items.push({ stack, x: point.x, y: point.y, k: maxK, maxK });
     });
     const box = (item) => {
@@ -448,6 +455,20 @@
         }
       }
       if (!changed) break;
+    }
+    if (metrics.emoji) {
+      // 小 emoji 也总有挤在一起的城市：放不下的就藏起来，优先保留相册多的城市，别让点击被别的 emoji 盖住
+      const kept = [];
+      items.forEach((item) => {
+        if (item.k < 1) return;
+        const mine = box(item);
+        const clash = kept.some((other) => {
+          const theirs = box(other);
+          return hit(mine, theirs) || inside(item.x, item.y, theirs) || inside(other.x, other.y, mine);
+        });
+        if (clash) item.k = 0;
+        else kept.push(item);
+      });
     }
     items.forEach((item) => { item.stack.visible = item.k; });
     albumStacks.forEach((stack) => {
@@ -598,10 +619,9 @@
   function updateMarkerScale() {
     const scale = markerScale();
     map.getContainer().style.setProperty("--mk", scale.toFixed(3));
-    if (markerMode === "photo") {
-      resolveVisible();
-      albumStacks.forEach(fillStack);
-    }
+    map.getContainer().style.setProperty("--emoji-tile", (EMOJI_TILE * emojiScale()).toFixed(1) + "px");
+    resolveVisible();
+    albumStacks.forEach(fillStack);
     layoutLabels();
   }
 
@@ -1368,6 +1388,7 @@
     }
   }
 })();
+
 
 
 

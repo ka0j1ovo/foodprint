@@ -912,12 +912,18 @@ body[data-base="vector"] .marker__label.is-fitted { opacity: 1; }
   user-select: none;
 }
 body[data-marker="emoji"] .album-stack .tile {
+  width: var(--emoji-tile, 30px);
+  height: var(--emoji-tile, 30px);
   background: transparent;
   box-shadow: none;
+  border-radius: 0;
 }
 body[data-marker="emoji"] .album-stack .tile:hover { box-shadow: none; }
 body[data-marker="emoji"] .album-stack .tile img { display: none; }
-body[data-marker="emoji"] .album-stack .tile__emoji { display: flex; }
+body[data-marker="emoji"] .album-stack .tile__emoji {
+  display: flex;
+  font-size: calc(var(--emoji-tile, 30px) * .86);
+}
 .album-row__emoji {
   display: inline-block;
   margin-right: 5px;

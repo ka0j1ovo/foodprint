@@ -316,6 +316,7 @@
       map.removeLayer(albumLayer);
       markerLayer.addTo(map);
       repaintMarkers();
+      applyMarkerFilter();
     }
     window.requestAnimationFrame(layoutLabels);
     if (changed && !quiet) toast(mode === "emoji" ? "每个城市显示一个 emoji" : "图片模式：相册卡片");
@@ -365,6 +366,35 @@
   }
 
   let rankedStacks = [];
+  let activeTag = "";
+
+  function albumsFor(stack) {
+    if (!activeTag) return stack.albums;
+    return stack.albums.filter((album) => (album.tags || []).indexOf(activeTag) !== -1);
+  }
+
+  /* 点左栏标签：地图只显示这个标签的相册；再点一下取消 */
+  function applyTagFilter() {
+    hidePeek();
+    if (markerMode === "photo") {
+      resolveVisible();
+      albumStacks.forEach(fillStack);
+    } else {
+      repaintMarkers();
+    }
+    window.requestAnimationFrame(layoutLabels);
+  }
+
+  function applyMarkerFilter() {
+    if (markerMode !== "emoji") return;
+    places.forEach((place) => {
+      const node = markers.get(place.id)?.getElement();
+      if (!node) return;
+      const albums = placeAlbums(place);
+      const keep = !activeTag || albums.some((album) => (album.tags || []).indexOf(activeTag) !== -1);
+      node.style.display = keep ? "" : "none";
+    });
+  }
 
   /* 全国视角只显示相册最多的前 N 个城市，放大后逐步放开；N 随缩放增长 */
   function cityLimit() {
@@ -383,15 +413,16 @@
     const lift = 10 * scale;
     const pad = 4 * scale;
     const items = [];
-    const limit = cityLimit();
+    const limit = activeTag ? Infinity : cityLimit();
     rankedStacks.forEach((stack, rank) => {
       if (typeof stack.place.lat !== "number") return;
-      if (rank >= limit) {
+      const albums = albumsFor(stack);
+      if (!albums.length || rank >= limit) {
         stack.visible = 0;
         return;
       }
       const point = map.latLngToContainerPoint([stack.place.lat, stack.place.lng]);
-      const maxK = Math.max(1, Math.min(albumTier(), stack.albums.length, 3));
+      const maxK = Math.max(1, Math.min(albumTier(), albums.length, 3));
       items.push({ stack, x: point.x, y: point.y, k: maxK, maxK });
     });
     const box = (item) => {
@@ -432,7 +463,7 @@
 
   function contentStack(stack) {
     const place = stack.place;
-    const albums = stack.albums;
+    const albums = albumsFor(stack);
     const wrap = stack.el;
     if (!wrap || !albums.length) return;
     const visible = Math.min(albums.length, Math.max(0, stack.visible == null ? 1 : stack.visible));
@@ -457,7 +488,7 @@
 
   function fillStack(stack) {
     const place = stack.place;
-    const albums = stack.albums;
+    const albums = albumsFor(stack);
     if (!stack.el || !albums.length) return;
     const visible = Math.min(albums.length, Math.max(0, stack.visible == null ? 1 : stack.visible));
     stack.visible = visible;
@@ -475,14 +506,16 @@
         event.stopPropagation();
         if (justDragged()) return;
         const index = Number(button.dataset.album);
-        if (Number.isNaN(index) || !albums[index]) return;
-        openAlbum(place, albums[index]);
+        const list = albumsFor(stack);
+        if (Number.isNaN(index) || !list[index]) return;
+        openAlbum(place, list[index]);
       });
       if (wrap.children.length === 0) {
         // 只在第一张卡上推进——所有卡同时换到下一批相册
         button.addEventListener("animationiteration", () => {
-          if (markerMode !== "photo" || stack.paused || albums.length < 2) return;
-          stack.start = (stack.start + stack.visible) % albums.length;
+          const list = albumsFor(stack);
+          if (markerMode !== "photo" || stack.paused || list.length < 2) return;
+          stack.start = (stack.start + stack.visible) % list.length;
           contentStack(stack);
         });
       }
@@ -865,7 +898,8 @@
     });
     sortedGroups.forEach(([cuisine, items]) => {
       const li = document.createElement("li");
-      li.className = "cuisine" + (query || openCuisines.has(cuisine) ? " is-open" : "");
+      li.className = "cuisine" + ((query || openCuisines.has(cuisine) || activeTag === cuisine) ? " is-open" : "")
+        + (activeTag === cuisine ? " is-active" : "");
       const head = document.createElement("button");
       head.type = "button";
       head.className = "cuisine__head";
@@ -873,9 +907,17 @@
         <span class="cuisine__name">${escapeHtml(cuisine)}</span>
         <span class="cuisine__count">${items.length} 个相册</span>`;
       head.addEventListener("click", () => {
-        if (openCuisines.has(cuisine)) openCuisines.delete(cuisine);
-        else openCuisines.add(cuisine);
-        li.classList.toggle("is-open");
+        if (activeTag === cuisine) {
+          activeTag = "";
+          openCuisines.delete(cuisine);
+        } else {
+          activeTag = cuisine;
+          openCuisines.add(cuisine);
+        }
+        el.list.querySelectorAll(".cuisine.is-active").forEach((node) => node.classList.remove("is-active"));
+        if (activeTag === cuisine) li.classList.add("is-active");
+        renderList(el.searchInput.value);
+        applyTagFilter();
       });
       const sub = document.createElement("div");
       sub.className = "cuisine__albums";

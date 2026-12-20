@@ -891,3 +891,9 @@ body[data-base="vector"] .marker__label.is-fitted { opacity: 1; }
 }
 .album-row__dish { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .album-row__count { font-size: 10px; color: var(--muted); }
+
+.cuisine.is-active > .cuisine__head { background: rgb(0 0 0 / 5%); }
+.cuisine.is-active .cuisine__name { color: var(--accent); font-weight: 600; }
+.cuisine.is-active .cuisine__head::after {
+  content: "筛选中"; margin-left: 6px; font-size: 9px; color: var(--accent); letter-spacing: .06em;
+}

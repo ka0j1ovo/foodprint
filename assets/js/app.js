@@ -215,6 +215,27 @@
 
   /* ---------------- 城市标记 ---------------- */
 
+  /* 拖动地图时不要误触标记（松手后 400ms 内的 click 不算） */
+  let mapDragAt = 0;
+  let mapPress = null;
+  (function () {
+    const box = map.getContainer();
+    box.addEventListener("pointerdown", (event) => {
+      mapPress = { x: event.clientX, y: event.clientY };
+    }, true);
+    box.addEventListener("pointermove", (event) => {
+      if (!mapPress) return;
+      if (Math.hypot(event.clientX - mapPress.x, event.clientY - mapPress.y) > 8) {
+        mapDragAt = Date.now();
+        mapPress = null;
+      }
+    }, true);
+    box.addEventListener("pointercancel", () => { mapPress = null; }, true);
+  })();
+  function justDragged() {
+    return Date.now() - mapDragAt < 400;
+  }
+
   const markerLayer = L.layerGroup();
   const albumLayer = L.layerGroup();
   const markers = new Map();
@@ -228,7 +249,15 @@
       if (!buckets.has(photo.dish)) buckets.set(photo.dish, []);
       buckets.get(photo.dish).push(index);
     });
-    return [...buckets.entries()].map(([dish, photos]) => ({ dish, cuisine: place.cuisine || "", photos }));
+    return [...buckets.entries()].map(([dish, photos]) => {
+      const albumTags = [];
+      photos.forEach((index) => {
+        ((place.photos[index] && place.photos[index].tags) || []).forEach((tag) => {
+          if (!albumTags.includes(tag)) albumTags.push(tag);
+        });
+      });
+      return { dish, cuisine: place.cuisine || "", tags: albumTags, photos };
+    });
   }
 
   function albumCover(place, album) {
@@ -307,7 +336,10 @@
       keyboard: false,
       title: "",
     });
-    marker.on("click", () => openPlace(place.id));
+    marker.on("click", () => {
+      if (justDragged()) return;
+      openPlace(place.id);
+    });
     marker.on("mouseover", () => showPeek(place));
     marker.on("mouseout", hidePeek);
     marker.addTo(markerLayer);
@@ -441,6 +473,7 @@
       button.innerHTML = "<img alt=''>";
       button.addEventListener("click", (event) => {
         event.stopPropagation();
+        if (justDragged()) return;
         const index = Number(button.dataset.album);
         if (Number.isNaN(index) || !albums[index]) return;
         openAlbum(place, albums[index]);
@@ -762,15 +795,30 @@
   places.forEach((place) => {
     placeAlbums(place).forEach((album) => allAlbums.push({ place, album }));
   });
-  const cuisineOrder = [];
-  const cuisineAlbums = new Map();
+  const TAG_ORDER = [
+    "甜品", "面包蛋糕", "咖啡", "冰淇淋", "茶饮果汁", "酸奶鲜奶", "中式快餐",
+    "日式料理", "韩式料理", "东南亚菜", "川菜", "粤菜", "湘菜", "东北菜", "北京菜",
+    "江浙菜", "陕菜", "徽菜", "鲁菜", "内蒙菜", "西北菜", "新疆菜", "贵州菜",
+    "湖北菜", "江西菜", "台湾菜", "米粉面", "包子粥点", "烧烤烤串", "烤肉",
+    "火锅", "小吃", "麻辣烫", "西式快餐", "海鲜",
+  ];
+  const TAG_RANK = new Map(TAG_ORDER.map((tag, index) => [tag, index]));
+  const tagOrder = [];
+  const tagAlbums = new Map();
   allAlbums.forEach((item) => {
-    const key = item.album.cuisine || item.place.cuisine || "其他";
-    if (!cuisineAlbums.has(key)) {
-      cuisineAlbums.set(key, []);
-      cuisineOrder.push(key);
-    }
-    cuisineAlbums.get(key).push(item);
+    const tags = item.album.tags && item.album.tags.length ? item.album.tags : ["未分类"];
+    tags.forEach((tag) => {
+      if (!tagAlbums.has(tag)) {
+        tagAlbums.set(tag, []);
+        tagOrder.push(tag);
+      }
+      tagAlbums.get(tag).push(item);
+    });
+  });
+  tagOrder.sort((a, b) => {
+    const ra = TAG_RANK.has(a) ? TAG_RANK.get(a) : 999;
+    const rb = TAG_RANK.has(b) ? TAG_RANK.get(b) : 999;
+    return ra - rb || String(a).localeCompare(String(b), "zh");
   });
   const openCuisines = new Set();
 
@@ -791,7 +839,8 @@
     el.list.innerHTML = "";
     const matches = query
       ? allAlbums.filter(({ place, album }) =>
-          [album.dish, album.cuisine, place.name].filter(Boolean).some((t) => String(t).toLowerCase().includes(query))
+          [album.dish, album.cuisine, place.name].concat(album.tags || []).filter(Boolean)
+            .some((t) => String(t).toLowerCase().includes(query))
         )
       : allAlbums;
     if (!matches.length) {
@@ -803,11 +852,18 @@
     }
     const groups = new Map();
     matches.forEach((item) => {
-      const key = item.album.cuisine || item.place.cuisine || "其他";
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(item);
+      const tags = item.album.tags && item.album.tags.length ? item.album.tags : ["未分类"];
+      tags.forEach((tag) => {
+        if (!groups.has(tag)) groups.set(tag, []);
+        groups.get(tag).push(item);
+      });
     });
-    groups.forEach((items, cuisine) => {
+    const sortedGroups = [...groups.entries()].sort((a, b) => {
+      const ra = TAG_RANK.has(a[0]) ? TAG_RANK.get(a[0]) : 999;
+      const rb = TAG_RANK.has(b[0]) ? TAG_RANK.get(b[0]) : 999;
+      return ra - rb || String(a[0]).localeCompare(String(b[0]), "zh");
+    });
+    sortedGroups.forEach(([cuisine, items]) => {
       const li = document.createElement("li");
       li.className = "cuisine" + (query || openCuisines.has(cuisine) ? " is-open" : "");
       const head = document.createElement("button");
@@ -898,12 +954,13 @@
 
     const album = currentAlbum;
     if (album) {
-      el.sheetEyebrow.textContent = (album.cuisine || place.cuisine || "菜系") + " · " + place.name;
+      const albumTags = (album.tags || []).slice(0, 3).join(" · ");
+      el.sheetEyebrow.textContent = (albumTags || "标签") + " · " + place.name;
       el.sheetTitle.textContent = album.dish;
       el.sheetMeta.textContent = `${album.photos.length} 张`;
       renderPhotos(place, album.photos);
     } else {
-      el.sheetEyebrow.textContent = place.cuisine || place.province || "菜系";
+      el.sheetEyebrow.textContent = place.province || place.cuisine || "城市";
       el.sheetTitle.textContent = place.name;
       el.sheetMeta.textContent = [rangeLabel(place), `${place.photos.length} 张`].filter(Boolean).join(" · ");
       renderPhotos(place);
@@ -1247,9 +1304,9 @@
     window.setTimeout(layoutLabels, 250);
   });
 
-  el.stats.innerHTML = `<b>${totalPhotos}</b> 张照片 · <b>${allAlbums.length}</b> 个相册 · <b>${cuisineOrder.length}</b> 个菜系${
+  el.stats.innerHTML = `<b>${totalPhotos}</b> 张照片 · <b>${allAlbums.length}</b> 个相册 · <b>${tagOrder.length}</b> 个标签${
     unassigned ? ` · 待标注 ${unassigned}` : ""}`;
-  el.listToggle.textContent = `全部菜系 · ${cuisineOrder.length}`;
+  el.listToggle.textContent = `全部标签 · ${tagOrder.length}`;
   renderList("");
 
   const initial = readHash();

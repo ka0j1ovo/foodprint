@@ -476,6 +476,7 @@ def main() -> int:
         raw_config = json.load(handle)
     edits = {str(key): value for key, value in (raw_config.get("edits") or {}).items()}
     cuisines = {str(key): str(value).strip() for key, value in (raw_config.get("cuisines") or {}).items()}
+    tags_by_rel = {str(key): [str(tag) for tag in (value or [])] for key, value in (raw_config.get("tags") or {}).items()}
     covers = raw_config.get("covers") or {}
     dishes = {str(key): str(value).strip() for key, value in (raw_config.get("dishes") or {}).items()}
     date_overrides = {rel: datetime.strptime(str(value)[:16], "%Y-%m-%d %H:%M")
@@ -527,6 +528,7 @@ def main() -> int:
                 "aspect": round(width / height, 4),
                 "color": color,
                 "dish": dishes.get(item["rel"], ""),
+                "tags": tags_by_rel.get(item["rel"], []),
                 "dt": item["dt"].strftime("%Y-%m-%d %H:%M"),
                 "date": item["dt"].strftime("%Y-%m-%d"),
             }
@@ -547,7 +549,12 @@ def main() -> int:
             rels = [items[i]["rel"] for i in indexes]
             if chosen and chosen in rels:
                 indexes = sorted(indexes, key=lambda i: 0 if items[i]["rel"] == chosen else 1)
-            albums.append({"dish": dish, "cuisine": cuisine, "photos": indexes})
+            album_tags = []
+            for photo_index in indexes:
+                for tag in photos[photo_index].get("tags", []):
+                    if tag not in album_tags:
+                        album_tags.append(tag)
+            albums.append({"dish": dish, "cuisine": cuisine, "tags": album_tags, "photos": indexes})
         output.append({
             "id": name,
             "name": name,
@@ -594,6 +601,7 @@ def main() -> int:
              "emoji": item["emoji"],
              "cuisine": item["cuisine"],
              "covers": covers.get(item["name"], {}),
+             "tags": {rel: tags_by_rel.get(rel, []) for rel in source_photos.get(item["name"], []) if tags_by_rel.get(rel)},
              "dishes": {rel: dishes[rel] for rel in source_photos.get(item["name"], []) if rel in dishes},
              "dates": {rel: value for rel, value in all_dates.items()
                        if rel in source_photos.get(item["name"], [])}}

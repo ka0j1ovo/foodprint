@@ -38,22 +38,39 @@ MONTHS_CN = ["一月", "二月", "三月", "四月", "五月", "六月", "七月
 
 
 def exif_datetime(path: str) -> datetime | None:
-    """只读 EXIF 拍摄时间；没有就返回 None。"""
+    """只读 EXIF 拍摄时间（DateTimeOriginal / DateTimeDigitized）；没有就返回 None。"""
     try:
-        exif = Image.open(path).getexif()
-        raw = exif.get(36867) or exif.get(306)
-        if raw:
-            return datetime.strptime(str(raw)[:19], "%Y:%m:%d %H:%M:%S")
+        with Image.open(path) as image:
+            exif = image.getexif()
+            try:
+                sub = exif.get_ifd(0x8769)
+            except Exception:
+                sub = {}
+            raw = sub.get(36867) or sub.get(36868) or exif.get(36867) or exif.get(36868)
+            if raw:
+                return datetime.strptime(str(raw)[:19], "%Y:%m:%d %H:%M:%S")
     except Exception:
         return None
     return None
+
+
+def fallback_datetime(path: str) -> datetime:
+    """没有拍摄时间时，先看 EXIF 的 DateTime（306），再看文件修改时间。"""
+    try:
+        with Image.open(path) as image:
+            raw = image.getexif().get(306)
+            if raw:
+                return datetime.strptime(str(raw)[:19], "%Y:%m:%d %H:%M:%S")
+    except Exception:
+        pass
+    return datetime.fromtimestamp(os.path.getmtime(path))
 
 
 def taken_at(path: str) -> datetime:
     value = exif_datetime(path)
     if value:
         return value
-    return datetime.fromtimestamp(os.path.getmtime(path))
+    return fallback_datetime(path)
 
 
 def average_color(image: Image.Image) -> str:
@@ -711,8 +728,10 @@ def main() -> int:
                 missing.append(rel)
                 continue
             src = os.path.join(photo_root, rel.replace("/", os.sep))
-            dt = date_overrides.get(rel) or taken_at(src)
-            items.append({"rel": rel, "src": src, "dt": dt})
+            exif_dt = exif_datetime(src)
+            override = date_overrides.get(rel)
+            dt = override or exif_dt or taken_at(src)
+            items.append({"rel": rel, "src": src, "dt": dt, "exact": bool(exif_dt)})
         if not items:
             print(f"  - {name}：没有照片，跳过")
             continue
@@ -741,6 +760,7 @@ def main() -> int:
                 "tags": tags_by_rel.get(item["rel"], []),
                 "dt": item["dt"].strftime("%Y-%m-%d %H:%M"),
                 "date": item["dt"].strftime("%Y-%m-%d"),
+                "dt_exact": item["exact"],
             }
             photos.append(photo)
             assigned.add(item["rel"])

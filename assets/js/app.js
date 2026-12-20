@@ -197,7 +197,7 @@
     });
     document.body.dataset.base = base;
     window.requestAnimationFrame(layoutLabels);
-    try { localStorage.setItem("footprint.base", base); } catch (error) { /* 无痕模式 */ }
+    try { localStorage.setItem("foodprint.base", base); } catch (error) { /* 无痕模式 */ }
   }
 
   function setBase(next, quiet) {
@@ -274,7 +274,7 @@
     document.querySelectorAll("[data-marker]").forEach((button) => {
       button.classList.toggle("is-on", button.dataset.marker === mode);
     });
-    try { localStorage.setItem("footprint.marker", mode); } catch (error) { /* 无痕模式 */ }
+    try { localStorage.setItem("foodprint.marker", mode); } catch (error) { /* 无痕模式 */ }
 
     if (mode === "photo") {
       map.removeLayer(markerLayer);
@@ -1192,12 +1192,13 @@
   document.getElementById("zoom-out").addEventListener("click", () => map.zoomOut(0.75));
 
   try {
-    const saved = localStorage.getItem("footprint.base");
-    if (saved === "osm") setBase("osm", true);
-    const savedMarker = localStorage.getItem("footprint.marker");
-    setMarkerMode(savedMarker === "emoji" ? "emoji" : "photo", true);
+    const saved = localStorage.getItem("foodprint.base");
+    setBase(saved === "vector" ? "vector" : "osm", true);
+    const savedMarker = localStorage.getItem("foodprint.marker");
+    setMarkerMode(savedMarker === "photo" ? "photo" : "emoji", true);
   } catch (error) {
-    setMarkerMode("photo", true);
+    setBase("osm", true);
+    setMarkerMode("emoji", true);
   }
 
   window.addEventListener("resize", () => map.invalidateSize());
